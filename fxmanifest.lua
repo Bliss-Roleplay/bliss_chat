@@ -39,7 +39,10 @@ files {
     'web/dist/index.html',
     'web/dist/assets/*',
 }
-version '1.0.0'
+version '1.0.1'
+-- Needs the shared lib (bliss_bridge and bliss_security) in at least this version: bliss_bridge checks it at start.
+bliss_lib_min '1.0.0'
+bliss_lib_url 'https://github.com/Bliss-Roleplay/bliss_lib/releases/latest'
 
 escrow_ignore {
     'config.lua',

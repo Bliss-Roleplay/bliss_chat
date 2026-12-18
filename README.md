@@ -21,8 +21,12 @@ If your Qbox core resource has another name, or you want no framework, set the a
 ## Setup
 
 1. Stop FiveM's stock chat. Both provide `chat`, so they can't run together. Remove `ensure chat` from `server.cfg`. If it has `set resources_useSystemChat true` (txAdmin recipes such as Qbox's add it), change it to `set resources_useSystemChat false`. Otherwise the server starts its built-in chat as well, and it takes the `T` key.
-2. Download the release zip from https://github.com/Bliss-Roleplay/bliss_chat/releases/latest and put its `bliss_bridge`, `bliss_security` and `bliss_chat` folders in your `resources` folder. The zip has all three; the GitHub repository holds the source of `bliss_chat` only.
-3. Add them to `server.cfg` after `ox_lib` and, on Qbox, after `qbx_core`:
+2. Install `ox_lib` (Qbox servers already have it).
+3. Install `bliss_lib`, the free library the Bliss products share: download it from https://github.com/Bliss-Roleplay/bliss_lib/releases/latest and put its `bliss_bridge` and `bliss_security` folders in your `resources` folder. Install it once, however many Bliss products you run. `bliss_chat` needs version 1.0.0 or newer, and the console says so if yours is older.
+
+   Upgrading from `bliss_chat` 1.0.0? It came with its own copies of those two folders: delete them and install `bliss_lib` instead.
+4. Download `bliss_chat` from https://github.com/Bliss-Roleplay/bliss_chat/releases/latest and put its `bliss_chat` folder in your `resources` folder. It holds only the chat, not the library.
+5. Add them to `server.cfg` after `ox_lib` and, on Qbox, after `qbx_core`:
 
    ```cfg
    ensure ox_lib
@@ -34,7 +38,7 @@ If your Qbox core resource has another name, or you want no framework, set the a
 
    If `qbx_core` is installed but not started when `bliss_bridge` starts, the bridge stops with an error. That is a load order mistake: start `qbx_core` first.
 
-4. Give your staff access to staff chat (`chat.admin` by default):
+6. Give your staff access to staff chat (`chat.admin` by default):
 
    ```cfg
    add_ace group.admin chat.admin allow
@@ -177,6 +181,6 @@ npm run build
 
 `bliss_chat` is free and open-source software under the **GNU General Public License v3.0 (GPL-3.0)**. Copyright (c) 2026 Bliss RP. See `LICENSE` for the full license text.
 
-The bundled bridge (`bliss_bridge`) and security engine (`bliss_security`) are licensed separately under the **PolyForm Perimeter License 1.0.0** (see their `LICENSE` files).
+The bridge (`bliss_bridge`) and security engine (`bliss_security`) come with `bliss_lib`, not with `bliss_chat`, and are licensed separately under the **PolyForm Perimeter License 1.0.0** (see their `LICENSE` files).
 
 **Additional permission under GNU GPL version 3, section 7.** If you combine `bliss_chat` with `bliss_bridge` or `bliss_security`, including by loading their code into the same Lua runtime with `require`, the copyright holders of `bliss_chat` give you permission to convey the combined work. `bliss_bridge` and `bliss_security` stay under their own license, and the GNU GPL still applies to all of `bliss_chat`'s own code. You may remove this permission from a modified version of `bliss_chat`; if you do, delete this paragraph.

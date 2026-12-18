@@ -9,6 +9,8 @@
 local REPO = 'Bliss-Roleplay/bliss_chat'                  -- GitHub owner/repo whose latest release is the newest version
 local DOWNLOAD_URL = 'https://github.com/Bliss-Roleplay/bliss_chat/releases/latest'  -- where this edition's users get the new version
 local CONFIG_FILES = 'config.lua and config.server.lua'  -- the config files this package has ("config.lua and config.server.lua"), or empty
+local LABEL = ''                -- the release's name in the message, or empty for this resource's name
+local ALSO = ''                  -- the other resource folders this release holds (comma separated), or empty
 
 local YELLOW = '^3'
 local RESET = '^0'
@@ -37,17 +39,27 @@ local function isNewer(latest, current)
     return false
 end
 
+-- "a", "a and b", "a, b and c"
+local function joinNames(names)
+    if #names <= 1 then return names[1] or '' end
+    return ('%s and %s'):format(table.concat(names, ', ', 1, #names - 1), names[#names])
+end
+
 local function announce(resource, current, latest, tag)
     -- The tag comes from the web: only a plain tag name goes into the release notes link.
     local notes = tag:match('^[%w._+-]+$') and ('https://github.com/%s/releases/tag/%s'):format(REPO, tag)
         or ('https://github.com/%s/releases'):format(REPO)
-    local steps = ('stop the server, replace the %s folder with the new one'):format(resource)
+    -- A release of several resources (the lib) replaces all of its folders; the notice comes from the first only.
+    local folders = { resource }
+    for name in ALSO:gmatch('[^,]+') do folders[#folders + 1] = name end
+    local several = #folders > 1
+    local steps = ('stop the server, replace the %s %s with the new %s'):format(joinNames(folders), several and 'folders' or 'folder', several and 'ones' or 'one')
     if CONFIG_FILES ~= '' then
-        local plural = CONFIG_FILES:find(' and ', 1, true) and 'ones' or 'one'
+        local plural = (several or CONFIG_FILES:find(' and ', 1, true)) and 'ones' or 'one'
         steps = ('%s, copy your changes from the old %s into the new %s'):format(steps, CONFIG_FILES, plural)
     end
     local lines = {
-        ('[%s] Update available: %s -> %s'):format(resource, current, latest),
+        ('[%s] Update available: %s -> %s'):format(LABEL ~= '' and LABEL or resource, current, latest),
         ('Download: %s'):format(DOWNLOAD_URL),
         ('To update: %s, then start the server.'):format(steps),
         ('Release notes: %s'):format(notes),
